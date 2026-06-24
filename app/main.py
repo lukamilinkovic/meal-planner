@@ -160,3 +160,17 @@ async def health_check():
         "status": "ok",
         "api_key_configured": api_key_set
     }
+
+
+
+@app.get("/debug/test-ai", tags=["Debug"])
+async def debug_ai():
+    """Testira Claude API in vrne surov odgovor."""
+    from app.ai_service import generate_meal_plan
+    result = generate_meal_plan(
+        ingredients=["jajca", "krompir"],
+        servings=1,
+        dietary_restrictions=[],
+        days=1
+    )
+    return result
