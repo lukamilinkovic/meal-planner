@@ -100,6 +100,8 @@ Generiraj točno {days} dni."""
     except json.JSONDecodeError as e:
         raise ValueError(f"AI je vrnil neveljaven JSON: {e}\n\nOdgovor: {raw_text[:500]}")
 
+    print("DEBUG breakfast:", data["meal_plan"][0]["breakfast"])
+    
     # Validacija strukture
     if "meal_plan" not in data or "shopping_list" not in data:
         raise ValueError("AI odgovor nima pričakovane strukture (meal_plan, shopping_list)")
