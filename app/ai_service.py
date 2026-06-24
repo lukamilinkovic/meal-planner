@@ -47,6 +47,7 @@ NAVODILA:
 - Nakupovalni seznam naj vsebuje SAMO tisto, kar manjka (kar ni na seznamu sestavin doma)
 - Časi priprave naj bodo realni (zajtrk 10-20 min, kosilo/večerja 20-60 min)
 - Raznolikost je ključna - ne ponavljaj istih jedi
+- Za vsak obrok oceni hranilne vrednosti NA PORCIJO (1 oseba): kalorije, beljakovine, ogljikove hidrate, maščobe
 
 Odgovori IZKLJUČNO z veljavnim JSON objektom, brez kakršnega koli besedila pred ali za njim:
 
@@ -57,17 +58,20 @@ Odgovori IZKLJUČNO z veljavnim JSON objektom, brez kakršnega koli besedila pre
       "breakfast": {{
         "name": "Ime jedi",
         "recipe": "Korak 1: ... Korak 2: ... Korak 3: ...",
-        "time_minutes": 15
+        "time_minutes": 15,
+        "nutrition": {{"calories": 320, "protein_g": 18.0, "carbs_g": 35.0, "fat_g": 10.0}}
       }},
       "lunch": {{
         "name": "Ime jedi",
         "recipe": "Korak 1: ... Korak 2: ...",
-        "time_minutes": 30
+        "time_minutes": 30,
+        "nutrition": {{"calories": 480, "protein_g": 22.0, "carbs_g": 55.0, "fat_g": 14.0}}
       }},
       "dinner": {{
         "name": "Ime jedi",
         "recipe": "Korak 1: ... Korak 2: ...",
-        "time_minutes": 45
+        "time_minutes": 45,
+        "nutrition": {{"calories": 520, "protein_g": 28.0, "carbs_g": 48.0, "fat_g": 18.0}}
       }}
     }}
   ],
