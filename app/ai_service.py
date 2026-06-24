@@ -2,6 +2,7 @@ import anthropic
 import json
 import os
 from dotenv import load_dotenv
+from app.nutrition_service import enrich_meal_plan_with_nutrition
 
 load_dotenv()
 
@@ -102,5 +103,8 @@ Generiraj točno {days} dni."""
     if len(data["meal_plan"]) != days:
         # Ne vrzemo napake, samo opozorimo - Claude včasih vrne manj dni
         pass
+
+    # Dodaj hranilne vrednosti iz Open Food Facts
+    data["meal_plan"] = enrich_meal_plan_with_nutrition(data["meal_plan"])
 
     return data

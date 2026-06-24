@@ -663,6 +663,33 @@ body {
 
 .plan-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
 
+/* ─── Nutrition badges ───────────────────────────────────────────────────── */
+.nutrition-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0.6rem;
+}
+
+.nutr-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.nutr-kcal    { background: #fff3e0; color: #e65100; }
+.nutr-protein { background: #e8f5e9; color: #2e7d32; }
+.nutr-carbs   { background: #fff8e1; color: #f57f17; }
+.nutr-fat     { background: #fce4ec; color: #880e4f; }
+
+.day-kcal {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+}
+
 /* ─── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
     .form-row { grid-template-columns: 1fr; }

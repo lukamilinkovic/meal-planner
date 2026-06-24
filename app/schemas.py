@@ -27,10 +27,18 @@ class MealPlanRequest(BaseModel):
 
 # --- Response sheme ---
 
+class NutritionInfo(BaseModel):
+    calories: Optional[int] = None
+    protein_g: Optional[float] = None
+    carbs_g: Optional[float] = None
+    fat_g: Optional[float] = None
+
+
 class MealItem(BaseModel):
     name: str
     recipe: str
     time_minutes: int
+    nutrition: Optional[NutritionInfo] = None
 
 
 class DayPlan(BaseModel):

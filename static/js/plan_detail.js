@@ -37,15 +37,31 @@ function renderPlan(container, plan) {
     ];
 
     const dayCards = plan.meal_plan_data.map((day) => {
+        // Seštej kalorije za cel dan
+        const dailyKcal = ['breakfast','lunch','dinner'].reduce((sum, key) => {
+            return sum + (day[key]?.nutrition?.calories || 0);
+        }, 0);
+        const kcalBadge = dailyKcal > 0
+            ? `<span class="day-kcal">🔥 ${dailyKcal} kcal / dan</span>`
+            : '';
         const mealsHtml = mealTypes.map(({ key, label, icon }) => {
             const meal = day[key];
             const id = `recipe-${day.day}-${key}`;
+            const n = meal.nutrition;
+            const nutritionHtml = n && n.calories ? `
+                <div class="nutrition-row">
+                    <span class="nutr-badge nutr-kcal">🔥 ${n.calories} kcal</span>
+                    <span class="nutr-badge nutr-protein">💪 ${n.protein_g}g beljakovin</span>
+                    <span class="nutr-badge nutr-carbs">🌾 ${n.carbs_g}g OH</span>
+                    <span class="nutr-badge nutr-fat">🫒 ${n.fat_g}g maščob</span>
+                </div>` : '';
             return `
                 <div class="meal-row">
                     <div class="meal-type">${icon} ${label}</div>
                     <div class="meal-content">
                         <div class="meal-name">${meal.name}</div>
                         <div class="meal-time">⏱ ${meal.time_minutes} min</div>
+                        ${nutritionHtml}
                         <button class="meal-recipe-toggle" onclick="toggleRecipe('${id}', this)">
                             Pokaži recept
                         </button>
@@ -58,6 +74,7 @@ function renderPlan(container, plan) {
             <div class="day-card">
                 <div class="day-card-header">
                     <span class="day-label">${dayName(day.day)}</span>
+                    ${kcalBadge}
                 </div>
                 <div class="day-meals">${mealsHtml}</div>
             </div>`;

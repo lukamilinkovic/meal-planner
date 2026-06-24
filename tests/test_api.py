@@ -49,9 +49,24 @@ MOCK_AI_RESPONSE = {
     "meal_plan": [
         {
             "day": 1,
-            "breakfast": {"name": "Jajca z zelenjavo", "recipe": "Korak 1: Razžgej jajca.", "time_minutes": 10},
-            "lunch":     {"name": "Testenine s paradižnikom", "recipe": "Korak 1: Skuhaj testenine.", "time_minutes": 25},
-            "dinner":    {"name": "Pečen krompir", "recipe": "Korak 1: Olupite krompir.", "time_minutes": 40}
+            "breakfast": {
+                "name": "Jajca z zelenjavo",
+                "recipe": "Korak 1: Razžgej jajca.",
+                "time_minutes": 10,
+                "nutrition": {"calories": 280, "protein_g": 18.0, "carbs_g": 12.0, "fat_g": 14.0}
+            },
+            "lunch": {
+                "name": "Testenine s paradižnikom",
+                "recipe": "Korak 1: Skuhaj testenine.",
+                "time_minutes": 25,
+                "nutrition": {"calories": 420, "protein_g": 14.0, "carbs_g": 68.0, "fat_g": 8.0}
+            },
+            "dinner": {
+                "name": "Pečen krompir",
+                "recipe": "Korak 1: Olupite krompir.",
+                "time_minutes": 40,
+                "nutrition": {"calories": 350, "protein_g": 8.0, "carbs_g": 55.0, "fat_g": 10.0}
+            }
         }
     ],
     "shopping_list": ["olive olje", "sol", "poper"]
@@ -159,3 +174,22 @@ def test_delete_meal_plan(client):
     # Preveri, da je res izbrisan
     get_resp = client.get(f"/api/meal-plans/{plan_id}")
     assert get_resp.status_code == 404
+
+
+# ─── Testi za nutrition servis ─────────────────────────────────────────────────
+
+def test_nutrition_in_meal_plan_response(client):
+    """Odgovor mora vsebovati nutrition polje za vsako jed."""
+    with patch("app.main.generate_meal_plan", return_value=MOCK_AI_RESPONSE):
+        response = client.post("/api/meal-plans", json={
+            "title": "Nutrition test",
+            "ingredients": ["jajca"],
+            "servings": 2,
+            "days": 1
+        })
+
+    assert response.status_code == 201
+    meal = response.json()["meal_plan_data"][0]["breakfast"]
+    assert "nutrition" in meal
+    assert meal["nutrition"]["calories"] == 280
+    assert meal["nutrition"]["protein_g"] == 18.0
