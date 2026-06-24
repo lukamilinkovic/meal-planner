@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Nov jedilnik – MealAI{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <div class="hero-text">
+        <h1>Tedenski jedilnik,<br><em>brez razmišljanja.</em></h1>
+        <p class="hero-sub">Povej, kaj imaš doma. Claude AI ti sestavi jedilnik in nakupovalni seznam.</p>
+    </div>
+</div>
+
+<div class="form-container">
+    <form id="mealPlanForm" class="plan-form">
+
+        <!-- Naslov -->
+        <div class="form-group">
+            <label for="title">Ime jedilnika</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="npr. Tedenski jedilnik za september"
+                required
+                maxlength="200"
+            >
+        </div>
+
+        <!-- Sestavine -->
+        <div class="form-group">
+            <label for="ingredientInput">Sestavine, ki jih imaš doma</label>
+            <div class="tag-input-wrapper">
+                <div id="tagContainer" class="tag-container"></div>
+                <input
+                    type="text"
+                    id="ingredientInput"
+                    placeholder="Vpiši sestavino in pritisni Enter..."
+                    autocomplete="off"
+                >
+            </div>
+            <span class="form-hint">Pritisni Enter ali vejico za dodajanje sestavine</span>
+        </div>
+
+        <!-- Osebe + Dnevi -->
+        <div class="form-row">
+            <div class="form-group">
+                <label for="servings">Število oseb</label>
+                <div class="number-input">
+                    <button type="button" class="num-btn" data-target="servings" data-action="dec">−</button>
+                    <input type="number" id="servings" name="servings" value="4" min="1" max="20" readonly>
+                    <button type="button" class="num-btn" data-target="servings" data-action="inc">+</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="days">Število dni</label>
+                <div class="number-input">
+                    <button type="button" class="num-btn" data-target="days" data-action="dec">−</button>
+                    <input type="number" id="days" name="days" value="7" min="1" max="14" readonly>
+                    <button type="button" class="num-btn" data-target="days" data-action="inc">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prehranske omejitve -->
+        <div class="form-group">
+            <label>Prehranske omejitve <span class="optional">(neobvezno)</span></label>
+            <div class="checkbox-grid">
+                <label class="checkbox-item">
+                    <input type="checkbox" name="restrictions" value="vegetarijansko">
+                    <span>🥦 Vegetarijansko</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="restrictions" value="vegansko">
+                    <span>🌱 Vegansko</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="restrictions" value="brez glutena">
+                    <span>🌾 Brez glutena</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="restrictions" value="brez laktoze">
+                    <span>🥛 Brez laktoze</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="restrictions" value="nizkokalorično">
+                    <span>⚖️ Nizkokalorično</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" name="restrictions" value="brez morskih sadežev">
+                    <span>🚫🦐 Brez morskih sadežev</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-generate" id="generateBtn">
+            <span class="btn-label">Generiraj jedilnik</span>
+            <span class="btn-icon">✦</span>
+        </button>
+
+    </form>
+
+    <!-- Loading state -->
+    <div id="loadingState" class="loading-state hidden">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Claude sestavlja tvoj jedilnik<span class="dots"></span></p>
+        <p class="loading-sub">To traja 10–30 sekund</p>
+    </div>
+
+    <!-- Error state -->
+    <div id="errorState" class="error-state hidden">
+        <p class="error-icon">⚠️</p>
+        <p class="error-text" id="errorText">Prišlo je do napake.</p>
+        <button class="btn-retry" onclick="resetForm()">Poskusi znova</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/form.js"></script>
+{% endblock %}
